@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trái Cây Việt Nam - Web Fruit</title>
+    <link rel="stylesheet" href="style1.css">
+    <style>body { font-family: 'Inter', sans-serif; background-color: var(--light-bg); }</style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html"><span class="logo-text">🍎WEB FRUIT</span><span class="tagline">TRÁI CÂY CHẤT LƯỢNG CAO</span></a>
+                </div>
+                <nav class="main-nav">
+                       <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="sanpham.html">Sản Phẩm</a></li>
+                    <li><a href="thuonghieu.html">Thương Hiệu</a></li>
+                    <li><a href="lienhe.html">Liên Hệ</a></li>
+                    <li><a href="login.html">Đăng ký - Đăng nhập</a></li>
+                     <div class="header-utils">
+                <span class="hotline">📞 0865 660 775</span>
+            </div>
+                </ul>
+            </nav>
+            <div class="w-full max-w-xl">
+            <!-- Input Text -->
+            <input 
+                type="text" 
+                placeholder="🔍Tìm kiếm sản phẩm..." 
+                class="search-input w-full text-lg text-gray-800 outline-none placeholder-gray-400 bg-white"
+                aria-label="Tìm kiếm"
+                onfocus="this.parentNode.classList.add('ring-2', 'ring-green-400')"
+                onblur="this.parentNode.classList.remove('ring-2', 'ring-green-400')"
+            >
+
+                <a href="/cart" class="cart-icon">🛒<span class="cart-count">0</span></a>
+        </div>
+    </header>
+
+    <!-- CONTENT: TRÁI CÂY VIỆT NAM -->
+    <main class="product-page-main">
+        <div class="container">
+            <h1 class="page-title">Trái Cây Việt Nam </h1>
+            
+            <div class="product-layout">
+                <aside class="sidebar">
+                    <div class="filter-group">
+                        <h3>Danh Mục Sản Phẩm</h3>
+                        <ul>
+                            <li><a href="hang1.html">Trái Cây Nhập Khẩu (5)</a></li>
+                            <li><a href="hang2.html" class="current-cat">Trái Cây Việt Nam (3) </a></li>
+                            <li><a href="hang3.html">Trái Cây Cắt Sẵn (2)</a></li>
+                            <li><a href="hang4.html">Hộp Quà Trái Cây (5)</a></li>
+                        </ul>
+                    </div>
+                    <div class="filter-group"><h3>Lọc Theo Giá</h3><ul style="list-style-type: disc; margin-left: 20px;"><li><a href="#">Dưới 50.000 VNĐ</a></li><li><a href="#">50.000 - 100.000 VNĐ</a></li><li><a href="#">Trên 100.000 VNĐ</a></li></ul></div>
+                    <button class="cta-button filter-button">Lọc Sản Phẩm</button>
+                </aside>
+                
+                <div class="product-listing">
+                    <div class="sort-bar"><label for="sort-by-vn">Sắp xếp theo:</label><select id="sort-by-vn"><option value="default">Mặc định</option><option value="price-asc">Giá: Thấp đến Cao</option></select></div>
+                    
+                    <div class="product-grid product-list-page">
+                        <!-- Sản phẩm Việt Nam -->
+                        <div class="product-item">
+                            <a href="muahang.html"><img src="xoai1.png" alt="Xoài Cát Chu"></a>
+                            <p class="product-name">Xoài Cát Chu Cao Lãnh</p>
+                            <p class="price">120.000 VNĐ / kg</p>
+                            <a href="muahang.html" class="add-to-cart-button"><i class="fas fa-shopping-cart"></i> Chọn mua</a>
+                        </div>
+                        <div class="product-item">
+                            <a href="muahang.html"><img src="buoi1.png" alt="Bưởi Năm Roi"></a>
+                            <p class="product-name">Bưởi Năm Roi Đặc Sản</p>
+                            <p class="price">60.000 VNĐ / trái</p>
+                            <a href="muahang.html" class="add-to-cart-button"><i class="fas fa-shopping-cart"></i> Chọn mua</a>
+                        </div>
+                        <div class="product-item">
+                            <a href="muahang.html"><img src="dt.png" alt="Dâu Tây Đà Lạt"></a>
+                            <p class="product-name">Dâu Tây Đà Lạt loại 1</p>
+                            <p class="price">95.000 VNĐ / hộp</p>
+                            <a href="muahang.html" class="add-to-cart-button"><i class="fas fa-shopping-cart"></i>Chọn mua</a>
+                        </div>
+                    </div>
+                    <div class="pagination"><a href="#" class="active">1</a></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-columns">
+                <div class="footer-col contact-info">
+                    <h3>Liên Hệ</h3>
+                    <p>Địa chỉ: 161 Minh Khai, Hai Bà Trung, TP.Hà Nội</p>
+                    <p>Hotline: 0865 660 775</p>
+                    <p>Email: webfruit@gamil.com.vn</p>
+                </div>
+                <div class="footer-col policies">
+                    <h3>Chính Sách</h3>
+                    <ul>
+                        <li><a href="/shipping-policy">Chính sách giao hàng</a></li>
+                        <li><a href="/warranty-policy">Chính sách bảo hành</a></li>
+                        <li><a href="/payment-policy">Chính sách thanh toán</a></li>
+                        <li><a href="lienhe.html">Liên hệ & Hỗ trợ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col social-links">
+                    <h3>Theo Dõi</h3>
+                    <p style="margin-bottom: 10px;">Kết nối với chúng tôi:</p>
+                    <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+                    <a href="#"><i class="fab fa-twitter"></i> Zalo</a>
+                </div>
+            </div>
+            <div class="copyright">&copy; 2025 Web Fruit - Trái Cây Chất Lượng Cao.</div>
+        </div>
+    </footer>
+</body>
+</html>

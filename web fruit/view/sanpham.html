@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sản Phẩm - WEB FRUIT</title>
+    <link rel="stylesheet" href="style1.css">
+   
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">🍎WEB FRUIT</span>
+                    <span class="tagline">Trái Cây Chất Lượng Cao</span>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                       <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="sanpham.html">Sản Phẩm</a></li>
+                    <li><a href="thuonghieu.html">Thương Hiệu</a></li>
+                    <li><a href="lienhe.html">Liên Hệ</a></li>
+                    <li><a href="login.html">Đăng ký - Đăng nhập</a></li>
+                     <div class="header-utils">
+                <span class="hotline">📞 0865 660 775</span>
+            </div>
+                </ul>
+            </nav>
+            <div class="w-full max-w-xl">
+            <!-- Input Text -->
+            <input 
+                type="text" 
+                placeholder="🔍Tìm kiếm sản phẩm..." 
+                class="search-input w-full text-lg text-gray-800 outline-none placeholder-gray-400 bg-white"
+                aria-label="Tìm kiếm"
+                onfocus="this.parentNode.classList.add('ring-2', 'ring-green-400')"
+                onblur="this.parentNode.classList.remove('ring-2', 'ring-green-400')"
+            >
+
+                <a href="/cart" class="cart-icon">🛒<span class="cart-count">0</span></a>
+        </div>
+    </header>
+
+    <main class="product-page-main">
+        <div class="container">
+            <h2 class="page-title">TẤT CẢ SẢN PHẨM TƯƠI</h2>
+            
+            <div class="product-layout">
+                
+                <aside class="sidebar">
+                    <h3>DANH MỤC</h3>
+                    <div class="filter-group category-filter">
+                        <ul>
+                            <li><a href="hang1.html">Trái Cây Nhập Khẩu (5)</a></li>
+                            <li><a href="hang2.html">Trái Cây Việt Nam (3)</a></li>
+                            <li><a href="hang3.html">Trái Cây Cắt Sẵn (2)</a></li>
+                            <li><a href="hang4.html">Hộp Quà Trái Cây (5)</a></li>
+                        </ul>
+                    </div>
+
+                    <h3>LỌC THEO GIÁ</h3>
+                    <div class="filter-group price-filter">
+                        <ul>
+                            <li><label><input type="checkbox"> Dưới 100,000₫</label></li>
+                            <li><label><input type="checkbox"> 100,000₫ - 300,000₫</label></li>
+                            <li><label><input type="checkbox"> Trên 300,000₫</label></li>
+                        </ul>
+                    </div>
+                    
+                    <button class="cta-button filter-button">ÁP DỤNG LỌC</button>
+                </aside>
+                
+                <section class="product-listing">
+                    
+                    <div class="sort-bar">
+                        <label for="sort-by">Sắp xếp theo:</label>
+                        <select id="sort-by">
+                            <option value="moi-nhat">Mới nhất</option>
+                            <option value="gia-giam">Giá: Giảm dần</option>
+                            <option value="gia-tang">Giá: Tăng dần</option>
+                            <option value="ban-chay">Bán chạy nhất</option>
+                        </select>
+                    </div>
+
+                    <div class="product-grid product-list-page">
+                        
+                        <div class="product-item">
+                            <a href="muahang.html" >
+                            <img src="nho my.png" alt="Nho Xanh Mỹ">
+                            <h3>Nho Xanh Không Hạt Mỹ</h3>
+                            <p class="price">250,000₫ / Kg</p>
+                            <a href="muahang.html" class="add-to-cart-button">Chọn Mua</a>
+                        </div>
+                        
+                        <div class="product-item">
+                            <a href="muahang.html" >
+                            <img src="kiwi.png" alt="Kiwi Vàng NZ">
+                            <h3>Kiwi Vàng New Zealand</h3>
+                            <p class="price">145,000₫ / Hộp</p>
+                            <a href="muahang.html" class="add-to-cart-button">Chọn Mua</a>
+                        </div>
+                        
+                        <div class="product-item">
+                            <a href="muahang.html" >
+                            <img src="cherry2.png" alt="Cherry Chile">
+                            <h3>Cherry Đỏ Chile Cao Cấp</h3>
+                            <p class="price">380,000₫ / Kg</p>
+                            <a href="muahang.html" class="add-to-cart-button">Chọn Mua</a>
+                        </div>
+                        
+                        <div class="product-item">
+                            <a href="muahang.html" ></a>
+                            <img src="xoài.png" alt="Xoài Cát Hòa Lộc">
+                            <h3>Xoài Cát Hòa Lộc Tươi</h3>
+                            <p class="price">95,000₫ / Kg</p>
+                            <a href="muahang.html" class="add-to-cart-button">Chọn Mua</a>
+                        </div>
+                        
+                        <div class="product-item">
+                            <a href="muahang.html" >
+                            <img src="dautay.png" alt="Dâu Tây Đà Lạt">
+                            <h3>Dâu Tây Giống Nhật Đà Lạt</h3>
+                            <p class="price">110,000₫ / Hộp</p>
+                            <a href="muahang.html" class="add-to-cart-button">Chọn Mua</a>
+                        </div>
+                        
+                        <div class="product-item">
+                            <a href="muahang.html" >
+                            <img src="tao.png" alt="Táo Envy Mỹ">
+                            <h3>Táo Envy Mỹ Size Lớn</h3>
+                            <p class="price">185,000₫ / Kg</p>
+                            <a href="muahang.html" class="add-to-cart-button">Chọn Mua</a>
+                        </div>
+                        
+                        <div class="product-item">
+                            <a href="muahang.html" >
+                            <img src="thanhlong.png" alt="Thanh Long Ruột Đỏ">
+                            <h3>Thanh Long Ruột Đỏ</h3>
+                            <p class="price">45,000₫ / Kg</p>
+                            <a href="muahang.html" class="add-to-cart-button">Chọn Mua</a>
+                        </div>
+                        
+                        <div class="product-item">
+                            <a href="muahang.html" >
+                            <img src="quyt1.png" alt="Quýt Úc">
+                            <h3>Quýt Úc Không Hạt</h3>
+                            <p class="price">99,000₫ / Kg</p>
+                            <a href="muahang.html" class="add-to-cart-button">Chọn Mua</a>
+                        </div>
+                        
+                        <div class="product-item">
+                            <a href="muahang.html" >
+                            <img src="le.png" alt="Lê Nâu Hàn Quốc">
+                            <h3>Lê Nâu Hàn Quốc</h3>
+                            <p class="price">125,000₫ / Quả</p>
+                            <a href="#" class="add-to-cart-button">Chọn Mua</a>
+                        </div>
+                        
+                        <div class="product-item">
+                            <a href="muahang.html" >
+                            <img src="hx.png" alt="Hồng Xiêm Việt">
+                            <h3>Hồng Xiêm (Sapoche)</h3>
+                            <p class="price">55,000₫ / Kg</p>
+                            <a href="#" class="add-to-cart-button">Chọn Mua</a>
+                        </div>
+                        
+                    </div>    
+                </section>
+            </div>
+            
+        </div>
+    </main>
+    
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-columns">
+                <div class="footer-col contact-info">
+                    <h3>Liên Hệ</h3>
+                    <p>Địa chỉ: 161 Minh Khai, Hai Bà Trưng, TP.Hà Nội</p>
+                    <p>Hotline: 0865 660 775</p>
+                    <p>Email: webfruit@gamil.com.vn</p>
+                </div>
+
+                <div class="footer-col policies">
+                    <h3>Chính Sách</h3>
+                    <ul>
+                        <li><a href="/shipping-policy">Chính sách giao hàng</a></li>
+                        <li><a href="/warranty-policy">Chính sách bảo hành</a></li>
+                        <li><a href="/payment-policy">Chính sách thanh toán</a></li>
+                         <li><a href="lienhe.html">Liên hệ & Hỗ trợ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col social-links">
+                    <h3>Theo Dõi</h3>
+                    <p>Kết nối với chúng tôi:</p>
+                    <a href="#">Facebook</a> | 
+                    <a href="#">Zalo</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Web Fruit - Trái Cây Chất Lượng Cao.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

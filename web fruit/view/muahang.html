@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán Đơn Hàng - MORNING FRUIT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">🍎WEB FRUIT</span>
+                    <span class="tagline">TRÁI CÂY CHẤT LƯỢNG CAO</span>
+                </a>
+            </div>
+              <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="sanpham.html">Sản Phẩm</a></li>
+                    <li><a href="thuonghieu.html">Thương Hiệu</a></li>
+                    <li><a href="lienhe.html">Liên Hệ</a></li>
+                    <li><a href="login.html">Đăng ký - Đăng nhập</a></li>
+               
+                </ul>
+               </nav>   
+                <span class="hotline">📞 0865 660 775</span>
+                <div class="header-utils">
+                     
+                      <input 
+                type="text" 
+                placeholder="🔍Tìm kiếm sản phẩm..." 
+                class="search-input w-full text-lg text-gray-300 outline-none placeholder-gray-400 bg-white"
+                aria-label="Tìm kiếm"
+                onfocus="this.parentNode.classList.add('ring-2', 'ring-green-400')"
+                onblur="this.parentNode.classList.remove('ring-2', 'ring-green-400')"
+            >
+                </div>
+                <a href="/cart" class="cart-icon">🛒<span class="cart-count">0</span></a>    
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT - THANH TOÁN -->
+    <main class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-4xl font-bold text-gray-800 mb-8 text-center">Thanh Toán</h1>
+            
+            <div class="grid lg:grid-cols-3 checkout-grid">
+                
+                <!-- Cột 1: Thông tin Khách hàng & Vận chuyển (2/3 diện tích trên desktop) -->
+                <div class="lg:col-span-2 space-y-8">
+                    
+                    <!-- Bước 1: Thông tin giao hàng -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+                        <h2 class="text-2xl font-semibold text-primary mb-4 flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3"></i> 1. Thông Tin Giao Hàng
+                        </h2>
+                        <form id="shipping-form" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <input type="text" placeholder="Họ và tên" required class="p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary">
+                                <input type="tel" placeholder="Số điện thoại" required class="p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary">
+                            </div>
+                            <input type="email" placeholder="Email (Không bắt buộc)" class="p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary w-full">
+                            
+                            <div class="grid sm:grid-cols-3 gap-4">
+                                <select required class="p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary">
+                                    <option value="">Chọn Tỉnh/Thành phố</option>
+                                    <option value="hcm">TP. Hồ Chí Minh</option>
+                                    <option value="hn">Hà Nội</option>
+                                </select>
+    
+                                <input type="text" placeholder="Phường/Xã" required class="p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary">
+                            </div>
+                            <input type="text" placeholder="Địa chỉ chi tiết (Ví dụ: Số nhà, tên đường, tòa nhà)" required class="p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary w-full">
+                            
+                            <textarea placeholder="Ghi chú thêm cho đơn hàng (Ví dụ: Thời gian giao, yêu cầu đặc biệt)" rows="3" class="p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary w-full"></textarea>
+                        </form>
+                    </div>
+
+                    <!-- Bước 2: Phương thức Thanh toán -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+                        <h2 class="text-2xl font-semibold text-primary mb-4 flex items-center">
+                            <i class="fas fa-money-check-alt mr-3"></i> 2. Phương Thức Thanh Toán
+                        </h2>
+                        <div class="space-y-3">
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-50 transition">
+                                <input type="radio" name="payment-method" value="cod" checked class="text-primary focus:ring-primary">
+                                <span class="ml-3 font-medium text-gray-700">Thanh toán khi nhận hàng (COD)</span>
+                            </label>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-50 transition">
+                                <input type="radio" name="payment-method" value="bank" class="text-primary focus:ring-primary">
+                                <span class="ml-3 font-medium text-gray-700">Chuyển khoản Ngân hàng</span>
+                                <i class="fas fa-bank ml-auto text-blue-600"></i>
+                            
+                            </label>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-50 transition">
+                                <input type="radio" name="payment-method" value="momo" class="text-primary focus:ring-primary">
+                                <span class="ml-3 font-medium text-gray-700">Ví điện tử Momo</span>
+                               
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột 2: Tóm tắt Đơn hàng & Giỏ hàng (1/3 diện tích trên desktop) -->
+                <div class="lg:col-span-1 order-summary-card">
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 sticky top-4">
+                        <h2 class="text-2xl font-bold mb-4 text-gray-800 border-b pb-3">Tóm Tắt Đơn Hàng</h2>
+                        
+                        <!-- Danh sách sản phẩm (Demo) -->
+                        <div id="cart-items" class="space-y-4 mb-6">
+                            <!-- Item 1 -->
+                            <div class="flex items-center justify-between border-b pb-3 last:border-b-0">
+                                <img src="https://placehold.co/60x60/4CAF50/FFFFFF?text=Nho" alt="Nho Xanh" class="w-16 h-16 object-cover rounded-md mr-3">
+                                <div class="flex-grow">
+                                    <p class="font-medium text-gray-800">Nho Xanh Không Hạt Mỹ</p>
+                                    <p class="text-sm text-gray-500">250.000₫ / Kg</p>
+                                </div>
+                                <div class="flex items-center space-x-2 text-right">
+                                    <div class="quantity-control flex items-center">
+                                        <button onclick="updateQuantity('item-1', -1)" class="rounded-l-full">-</button>
+                                        <input type="number" id="qty-item-1" value="1" min="1" class="w-10 text-center border-t border-b border-gray-300 py-1 text-sm focus:outline-none" onchange="updateCart()">
+                                        <button onclick="updateQuantity('item-1', 1)" class="rounded-r-full">+</button>
+                                    </div>
+                                    <button onclick="removeItem('item-1')" class="text-red-500 hover:text-red-700 text-lg"><i class="fas fa-trash-alt"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Item 2 -->
+                            <div class="flex items-center justify-between border-b pb-3">
+                                <img src="https://placehold.co/60x60/FF9800/FFFFFF?text=Kiwi" alt="Kiwi Vàng" class="w-16 h-16 object-cover rounded-md mr-3">
+                                <div class="flex-grow">
+                                    <p class="font-medium text-gray-800">Kiwi Vàng New Zealand</p>
+                                    <p class="text-sm text-gray-500">145.000₫ / Hộp</p>
+                                </div>
+                                <div class="flex items-center space-x-2 text-right">
+                                    <div class="quantity-control flex items-center">
+                                        <button onclick="updateQuantity('item-2', -1)" class="rounded-l-full">-</button>
+                                        <input type="number" id="qty-item-2" value="2" min="1" class="w-10 text-center border-t border-b border-gray-300 py-1 text-sm focus:outline-none" onchange="updateCart()">
+                                        <button onclick="updateQuantity('item-2', 1)" class="rounded-r-full">+</button>
+                                    </div>
+                                    <button onclick="removeItem('item-2')" class="text-red-500 hover:text-red-700 text-lg"><i class="fas fa-trash-alt"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mã giảm giá -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Mã giảm giá</label>
+                            <div class="flex">
+                                <input type="text" id="coupon-input" placeholder="Nhập mã" class="p-2 border border-gray-300 rounded-l-lg focus:ring-secondary focus:border-secondary w-full">
+                                <button onclick="applyCoupon()" class="bg-secondary text-white px-4 py-2 rounded-r-lg font-semibold hover:bg-[#e68900] transition-colors">Áp dụng</button>
+                            </div>
+                            <p id="coupon-message" class="mt-1 text-sm text-red-500"></p>
+                        </div>
+
+
+                        <!-- Tổng kết thanh toán -->
+                        <div class="space-y-3 border-t pt-4">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Tạm tính:</span>
+                                <span id="subtotal" class="font-medium">540.000₫</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Phí vận chuyển:</span>
+                                <span id="shipping-fee" class="font-medium text-primary">Miễn phí</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Giảm giá (Mã):</span>
+                                <span id="discount" class="font-medium text-red-500">-0₫</span>
+                            </div>
+                            <div class="flex justify-between border-t border-dashed pt-3">
+                                <span class="text-xl font-bold text-gray-800">Tổng cộng:</span>
+                                <span id="total-amount" class="text-2xl font-extrabold text-secondary">540.000₫</span>
+                            </div>
+                        </div>
+
+                        <!-- Nút Đặt hàng -->
+                        <button onclick="placeOrder()" class="w-full bg-secondary text-white py-3 mt-6 rounded-lg font-bold text-lg hover:bg-[#e68900] transition-colors shadow-lg transform hover:scale-[1.01] active:scale-[0.99]">
+                            HOÀN TẤT ĐẶT HÀNG
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+     <footer class="main-footer">
+        <div class="container">
+            <div class="footer-columns">
+                <div class="footer-col contact-info">
+                    <h3>Liên Hệ</h3>
+                    <p>Địa chỉ: 161 Minh Khai, Hai Bà Trung, TP.Hà Nội</p>
+                    <p>Hotline: 0865 660 775</p>
+                    <p>Email: webfruit@gamil.com.vn</p>
+                </div>
+
+                <div class="footer-col policies">
+                    <h3>Chính Sách</h3>
+                    <ul>
+                        <li><a href="/shipping-policy">Chính sách giao hàng</a></li>
+                        <li><a href="/warranty-policy">Chính sách bảo hành</a></li>
+                        <li><a href="/payment-policy">Chính sách thanh toán</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col social-links">
+                    <h3>Theo Dõi</h3>
+                    <p>Kết nối với chúng tôi:</p>
+                    <a href="#">Facebook</a> | 
+                    <a href="#">Zalo</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Web Fruit - Trái Cây Chất Lượng Cao.
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- JS Logic -->
+    <script>
+        // Dữ liệu giỏ hàng mẫu
+        let cart = [
+            { id: 'item-1', name: 'Nho Xanh Không Hạt Mỹ', price: 250000, unit: 'Kg', quantity: 1, type: 'kg' },
+            { id: 'item-2', name: 'Kiwi Vàng New Zealand', price: 145000, unit: 'Hộp', quantity: 2, type: 'unit' }
+        ];
+
+        // Hàm định dạng tiền tệ
+        const formatCurrency = (amount) => {
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+        };
+
+        // Hàm cập nhật số lượng
+        const updateQuantity = (itemId, delta) => {
+            const item = cart.find(i => i.id === itemId);
+            if (item) {
+                const newQuantity = item.quantity + delta;
+                if (newQuantity >= 1) {
+                    item.quantity = newQuantity;
+                    document.getElementById(`qty-${itemId}`).value = newQuantity;
+                    updateCart();
+                }
+            }
+        };
+
+        // Hàm xóa sản phẩm
+        const removeItem = (itemId) => {
+            cart = cart.filter(item => item.id !== itemId);
+            const itemElement = document.getElementById('cart-items').querySelector(`[data-item-id="${itemId}"]`);
+            if (itemElement) {
+                itemElement.remove();
+            }
+            updateCart();
+            if (cart.length === 0) {
+                displayMessage("Giỏ hàng của bạn đang trống. Vui lòng quay lại trang sản phẩm!", "text-red-500", true);
+            }
+        };
+
+        // Hàm hiển thị thông báo (thay thế alert)
+        const displayMessage = (message, colorClass = "text-primary", isTemporary = false) => {
+            const messageBox = document.createElement('div');
+            messageBox.className = `fixed top-5 left-1/2 transform -translate-x-1/2 p-4 rounded-lg shadow-xl font-bold z-50 bg-white border-2 ${colorClass.includes('red') ? 'border-red-500' : 'border-primary'}`;
+            messageBox.innerHTML = `<i class="${colorClass.includes('red') ? 'fas fa-times-circle' : 'fas fa-check-circle'} mr-2 ${colorClass}"></i><span class="${colorClass}">${message}</span>`;
+            document.body.appendChild(messageBox);
+
+            if (isTemporary) {
+                setTimeout(() => {
+                    messageBox.remove();
+                }, 3000);
+            } else {
+                // Tạo nút đóng cho thông báo không tạm thời
+                const closeBtn = document.createElement('button');
+                closeBtn.innerHTML = '&times;';
+                closeBtn.className = 'ml-3 font-bold text-lg';
+                closeBtn.onclick = () => messageBox.remove();
+                messageBox.appendChild(closeBtn);
+            }
+        };
+
+
+        // Hàm tính toán và cập nhật giỏ hàng
+        const updateCart = () => {
+            let subtotal = 0;
+            let discountAmount = 0; // Để demo mã giảm giá
+            const shippingFee = 0; // Miễn phí vận chuyển để demo
+
+            // 1. Tính tổng phụ và cập nhật UI (nếu có thay đổi số lượng bằng tay)
+            cart.forEach(item => {
+                const qtyInput = document.getElementById(`qty-${item.id}`);
+                if (qtyInput) {
+                    // Cập nhật số lượng từ input nếu người dùng thay đổi trực tiếp
+                    item.quantity = parseInt(qtyInput.value) || 1;
+                }
+                
+                // Cập nhật lại tổng phụ
+                subtotal += item.price * item.quantity;
+            });
+            
+            // 2. Tính tổng cuối cùng
+            const total = subtotal - discountAmount + shippingFee;
+
+            // 3. Cập nhật UI
+            document.getElementById('subtotal').textContent = formatCurrency(subtotal);
+            document.getElementById('discount').textContent = `-${formatCurrency(discountAmount)}`;
+            document.getElementById('total-amount').textContent = formatCurrency(total);
+            
+            // 4. Cập nhật phí vận chuyển
+            document.getElementById('shipping-fee').textContent = shippingFee === 0 ? "Miễn phí" : formatCurrency(shippingFee);
+
+            // Cập nhật lại hiển thị danh sách sản phẩm (để đảm bảo tính đồng bộ)
+            renderCartItems();
+        };
+
+        // Hàm render lại danh sách sản phẩm
+        const renderCartItems = () => {
+            const cartContainer = document.getElementById('cart-items');
+            cartContainer.innerHTML = ''; // Xóa nội dung cũ
+
+            cart.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = "flex items-center justify-between border-b pb-3 last:border-b-0";
+                itemDiv.setAttribute('data-item-id', item.id);
+                
+                // Mặc định cho phép xóa, nhưng nếu giỏ hàng trống sẽ hiển thị thông báo
+                if (cart.length === 0) return; 
+
+                itemDiv.innerHTML = `
+                    <img src="https://placehold.co/60x60/${item.type === 'kg' ? '4CAF50' : 'FF9800'}/FFFFFF?text=${item.name.substring(0, 3)}" alt="${item.name}" class="w-16 h-16 object-cover rounded-md mr-3">
+                    <div class="flex-grow">
+                        <p class="font-medium text-gray-800">${item.name}</p>
+                        <p class="text-sm text-gray-500">${formatCurrency(item.price)} / ${item.unit}</p>
+                    </div>
+                    <div class="flex items-center space-x-2 text-right">
+                        <div class="quantity-control flex items-center">
+                            <button onclick="updateQuantity('${item.id}', -1)" class="rounded-l-full">-</button>
+                            <input type="number" id="qty-${item.id}" value="${item.quantity}" min="1" 
+                                class="w-10 text-center border-t border-b border-gray-300 py-1 text-sm focus:outline-none" 
+                                onchange="updateCart()">
+                            <button onclick="updateQuantity('${item.id}', 1)" class="rounded-r-full">+</button>
+                        </div>
+                        <button onclick="removeItem('${item.id}')" class="text-red-500 hover:text-red-700 text-lg"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                `;
+                cartContainer.appendChild(itemDiv);
+            });
+        }
+
+        // Hàm áp dụng mã giảm giá (Demo)
+        const applyCoupon = () => {
+            const coupon = document.getElementById('coupon-input').value.toUpperCase();
+            const messageElement = document.getElementById('coupon-message');
+            messageElement.classList.remove('text-green-500', 'text-red-500');
+
+            if (coupon === 'MORNING10') {
+                // Giảm 10%
+                let subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+                let discountAmount = subtotal * 0.1;
+                
+                // Cập nhật lại tổng kết (giảm giá)
+                document.getElementById('discount').textContent = `-${formatCurrency(discountAmount)}`;
+                document.getElementById('total-amount').textContent = formatCurrency(subtotal - discountAmount);
+
+                messageElement.textContent = "Áp dụng mã thành công! Giảm 10% tổng đơn hàng.";
+                messageElement.classList.add('text-green-500');
+                displayMessage("Áp dụng mã MORNING10 thành công!", "text-green-500", true);
+            } else if (coupon) {
+                messageElement.textContent = "Mã giảm giá không hợp lệ.";
+                messageElement.classList.add('text-red-500');
+            } else {
+                messageElement.textContent = "";
+            }
+        };
+
+        // Hàm hoàn tất đặt hàng
+        const placeOrder = () => {
+            const form = document.getElementById('shipping-form');
+            if (form.checkValidity()) {
+                if (cart.length === 0) {
+                    displayMessage("Không thể đặt hàng. Giỏ hàng của bạn đang trống!", "text-red-500");
+                    return;
+                }
+                
+                // Giả lập xử lý đơn hàng
+                const total = document.getElementById('total-amount').textContent;
+                displayMessage(`Đặt hàng thành công! Tổng tiền ${total}.`, "text-green-500");
+                
+                // Xóa giỏ hàng (Sau khi đặt hàng thành công)
+                cart = [];
+                setTimeout(() => {
+                    updateCart();
+                }, 500);
+
+            } else {
+                displayMessage("Vui lòng điền đầy đủ và chính xác thông tin giao hàng.", "text-red-500");
+                form.reportValidity(); // Hiển thị lỗi form mặc định
+            }
+        };
+
+        // Khởi tạo giỏ hàng khi tải trang
+        window.onload = () => {
+            renderCartItems();
+            updateCart();
+        };
+
+    </script>
+</body>
+</html>

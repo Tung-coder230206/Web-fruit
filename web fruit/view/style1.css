@@ -1,0 +1,1151 @@
+         :root {
+            --primary-color: #4CAF50; /* Green */
+            --secondary-color: #FF9800; /* Orange */
+            --text-color: #333333;
+            --light-bg: #F8F8F8;
+            --white-bg: #FFFFFF;
+            --container-width: 1200px;
+        }
+        
+        /* Cài đặt chung */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc; /* Màu nền nhẹ */
+        }
+
+        /* Định nghĩa màu Tailwind tùy chỉnh */
+        .bg-primary { background-color: var(--primary-color); }
+        .text-primary { color: var(--primary-color); }
+        .border-primary { border-color: var(--primary-color); }
+        .bg-secondary { background-color: var(--secondary-color); }
+        
+        /* CSS cho Header (giống các trang khác) */
+        .main-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 10px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .logo a {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .tagline {
+            font-size: 10px;
+            color: #666;
+            font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-utils a {
+            margin-left: 15px;
+        }
+
+        /* Responsive Layout cho trang Checkout */
+        @media (max-width: 1024px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .order-summary-card {
+                order: -1; /* Đẩy tóm tắt đơn hàng lên trên trên di động */
+            }
+        }
+
+        /* Style cho nút Tăng/Giảm số lượng */
+        .quantity-control button {
+            background-color: #e2e8f0;
+            color: #4CAF50;
+            border: 1px solid #cbd5e0;
+            width: 30px;
+            height: 30px;
+            transition: background-color 0.2s;
+        }
+        .quantity-control button:hover {
+            background-color: #cbd5e0;
+        }
+        
+:root {
+    --primary-color: #4CAF50; 
+    --secondary-color: #FF9800;
+    --text-color: #333333;
+    --light-bg: #F8F8F8;
+    --white-bg: #FFFFFF;
+}
+
+/* Cài đặt chung */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+/* 1. HEADER Styling */
+.main-header {
+    background-color: var(--white-bg);
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* LOGO */
+.logo a {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--primary-color);
+    line-height: 1;
+}
+
+.tagline {
+    font-size: 10px;
+    color: #666;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* NAVIGATION */
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav ul li {
+    margin-left: 25px;
+}
+
+.main-nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* UTILS */
+.header-utils {
+    display: flex;
+    align-items: center;
+}
+
+.header-utils a, .header-utils span {
+    margin-left: 15px;
+}
+
+.hotline {
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+/* 2. HERO SECTION */
+.hero-banner {
+    /* Thay thế bằng ảnh của bạn */
+    background-image: url('b1.png');
+    height: 300px;
+    color: white;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-banner::before { /* Lớp phủ mờ */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
+.hero-content {
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #e68900;
+}
+
+/* 3. FEATURED PRODUCTS */
+.featured-products {
+    padding: 50px 0;
+    text-align: center;
+    background-color: var(--light-bg);
+}
+
+.featured-products h2 {
+    margin-bottom: 40px;
+    font-size: 28px;
+    color: var(--primary-color);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.product-item {
+    background: var(--white-bg);
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+    transition: box-shadow 0.3s;
+}
+
+.product-item:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #D32F2F; /* Màu đỏ cho giá */
+    font-weight: bold;
+    margin: 5px 0 10px;
+}
+
+.add-to-cart-button {
+    display: block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.add-to-cart-button:hover {
+    background-color: #388E3C;
+}
+
+.view-all-button {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 10px 30px;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* 4. CORE VALUES */
+.core-values {
+    padding: 50px 0;
+    text-align: center;
+}
+
+.core-values .container {
+    display: flex;
+    justify-content: space-around;
+}
+
+.value-item {
+    flex-basis: 30%;
+}
+
+.value-item .icon {
+    font-size: 40px;
+    color: var(--secondary-color);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.value-item h3 {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+/* 5. FOOTER */
+.main-footer {
+    background-color: #333333;
+    color: #CCCCCC;
+    padding: 40px 0;
+    font-size: 14px;
+}
+
+.footer-columns {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #444;
+    margin-bottom: 20px;
+}
+
+.footer-col {
+    flex-basis: 22%;
+}
+
+.footer-col h3 {
+    color: var(--white-bg);
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+/* Định dạng cho các đường link (Facebook, Instagram, Zalo) */
+.footer-col.social-links a {
+    color: #CCCCCC;
+    margin-right: 10px; /* Khoảng cách giữa các link xã hội */
+    transition: color 0.2s;
+}
+
+.footer-col.social-links a:hover {
+    color: var(--primary-color); /* Đổi màu khi di chuột */
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li a {
+    color: #CCCCCC;
+    display: block;
+    padding: 3px 0;
+}
+
+.footer-col ul li a:hover {
+    color: var(--primary-color);
+}
+
+.footer-col input[type="email"] {
+    padding: 8px;
+    border: none;
+    width: 60%;
+    border-radius: 3px 0 0 3px;
+}
+
+.footer-col button {
+    padding: 8px;
+    border: none;
+    background-color: var(--secondary-color);
+    color: white;
+    border-radius: 0 3px 3px 0;
+    cursor: pointer;
+}
+
+.footer-col button:hover {
+    background-color: #e68900;
+}
+
+.copyright {
+    text-align: center;
+    font-size: 12px;
+}
+
+/* MEDIA QUERIES (Để hiển thị tốt trên điện thoại) */
+@media (max-width: 768px) {
+    .header-content {
+        flex-wrap: wrap;
+    }
+    .main-nav {
+        order: 3;
+        width: 100%;
+        margin-top: 10px;
+    }
+    .main-nav ul {
+        justify-content: space-around;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-columns {
+        flex-direction: column;
+    }
+
+    .footer-col {
+        margin-bottom: 20px;
+        flex-basis: auto; /* Tự động điều chỉnh kích thước */
+    }
+}
+/* CSS DÀNH CHO TRANG SẢN PHẨM (products.html) */
+
+
+
+.product-page-main {
+    padding: 50px 0;
+    background-color: var(--light-bg);
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 32px;
+    color: var(--text-color);
+}
+
+.product-layout {
+    display: flex;
+    gap: 30px;
+}
+
+/* Sidebar - Thanh Lọc */
+.sidebar {
+    flex: 0 0 250px; /* Chiều rộng cố định cho Sidebar */
+    background: var(--white-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar h3 {
+    color: var(--primary-color);
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.filter-group {
+    margin-bottom: 20px;
+}
+
+.filter-group ul {
+    list-style: none;
+}
+
+.filter-group ul li {
+    padding: 5px 0;
+}
+
+.filter-group ul li a, .filter-group label {
+    display: block;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.filter-group ul li a:hover {
+    color: var(--secondary-color);
+}
+
+.filter-button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Khu vực danh sách sản phẩm */
+.product-listing {
+    flex-grow: 1;
+}
+
+/* Thanh sắp xếp */
+.sort-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 25px;
+}
+
+.sort-bar label {
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.sort-bar select {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+/* Điều chỉnh lưới sản phẩm cho trang danh sách (3 cột) */
+.product-list-page {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.pagination {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.pagination a {
+    display: inline-block;
+    padding: 8px 15px;
+    margin: 0 5px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.pagination a.active, .pagination a:hover {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* MEDIA QUERIES cho trang sản phẩm */
+@media (max-width: 992px) {
+    .product-layout {
+        flex-direction: column;
+    }
+    .sidebar {
+        flex: none;
+        width: 100%;
+    }
+    .product-list-page {
+        grid-template-columns: repeat(2, 1fr); /* 2 cột trên tablet/điện thoại lớn */
+    }
+}
+@media (max-width: 576px) {
+    .product-list-page {
+        grid-template-columns: 1fr; /* 1 cột trên điện thoại nhỏ */
+    }
+}
+/* CSS DÀNH CHO TRANG THƯƠNG HIỆU (story.html) */
+
+
+.story-page-main {
+    padding: 60px 0;
+    background-color: var(--white-bg);
+}
+
+.page-title {
+    text-align: center;
+    font-size: 38px;
+    color: var(--primary-color);
+    margin-bottom: 50px;
+    text-transform: uppercase;
+}
+
+.story-section {
+    margin-bottom: 60px;
+    padding: 20px 0;
+}
+
+.lead-text {
+    font-size: 1.25em;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 40px;
+    color: #555;
+    line-height: 1.8;
+}
+
+/* TẦM NHÌN VÀ SỨ MỆNH (Cấu trúc ảnh và nội dung) */
+.vision-mission {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    background-color: var(--light-bg);
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.vision-mission .image-box {
+    flex: 1;
+}
+
+.vision-mission .image-box img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.vision-mission .content-box {
+    flex: 1;
+}
+
+.vision-mission h3 {
+    font-size: 30px;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+.vision-mission ul {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.vision-mission ul li {
+    padding: 8px 0;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+/* QUY TRÌNH TUYỂN CHỌN */
+.selection-process h3 {
+    text-align: center;
+    font-size: 28px;
+    color: var(--text-color);
+    margin-bottom: 40px;
+}
+
+.process-steps {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    text-align: center;
+}
+
+.step-item {
+    flex-basis: 30%;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+
+.step-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.step-icon {
+    font-size: 48px;
+    color: var(--primary-color);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.step-item h4 {
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+/* Responsive cho di động */
+@media (max-width: 768px) {
+    .vision-mission {
+        flex-direction: column;
+        text-align: center;
+    }
+    .process-steps {
+        flex-direction: column;
+    }
+    .process-steps .step-item {
+        flex-basis: 100%;
+    }
+}
+/* ========================================= */
+/* CSS DÀNH CHO TRANG LIÊN HỆ (contact.html) */
+/* ========================================= */
+
+.contact-page-main {
+    padding: 60px 0;
+    background-color: var(--light-bg);
+}
+
+.page-title {
+    text-align: center;
+    font-size: 38px;
+    color: var(--primary-color);
+    margin-bottom: 50px;
+    text-transform: uppercase;
+}
+
+/* Bố cục Thông tin và Bản đồ */
+.contact-details-map {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.contact-info-col, .contact-map-col {
+    flex: 1; /* Chia đều 50% */
+    background: var(--white-bg);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.contact-details-map h3 {
+    font-size: 24px;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Danh sách liên hệ */
+.contact-list {
+    list-style: none;
+    margin: 20px 0;
+    line-height: 2.2;
+}
+
+.contact-list li .icon {
+    font-size: 1.2em;
+    margin-right: 10px;
+    color: var(--primary-color);
+}
+
+.social-links-contact {
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+/* Biểu mẫu Liên hệ (Contact Form) */
+.contact-form-section {
+    background: var(--white-bg);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.contact-form-section h3 {
+    text-align: center;
+    font-size: 28px;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+}
+
+.contact-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.half-width {
+    flex: 1 1 calc(50% - 10px); /* 2 cột trên desktop */
+}
+
+.full-width {
+    flex: 1 1 100%; /* 1 cột toàn bộ chiều rộng */
+}
+
+.form-group label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-group input, .form-group textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+/* Responsive cho di động */
+@media (max-width: 768px) {
+    .contact-details-map {
+        flex-direction: column;
+    }
+
+    .half-width {
+        flex: 1 1 100%; /* Tất cả thành 1 cột trên di động */
+    }
+}
+/* Để trang đăng nhập hiển thị giữa màn hình */
+body.login-body {
+    background-color: var(--light-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.auth-container {
+    background-color: var(--white-bg);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    overflow: hidden;
+    border-top: 5px solid var(--primary-color);
+}
+
+.auth-header {
+    text-align: center;
+    padding: 30px 20px 20px;
+    background-color: var(--white-bg);
+}
+.auth-header h1 {
+    font-size: 1.75rem; 
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1;
+    margin-bottom: 5px;
+}
+.auth-header p {
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+    font-weight: 500;
+}
+
+/* Tab switch */
+.tab-switcher {
+    display: flex;
+    border-bottom: 2px solid #eee;
+}
+.tab-switcher button {
+    flex: 1;
+    padding: 15px 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #888;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s, border-bottom 0.3s;
+}
+.tab-switcher button.active {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+}
+.tab-switcher button:hover:not(.active) {
+    color: var(--text-color);
+}
+
+/* Form content */
+.form-content {
+    padding: 30px;
+}
+.auth-form {
+    display: none; 
+    flex-direction: column;
+    gap: 15px;
+}
+.auth-form.active {
+    display: flex;
+}
+
+/* Form groups */
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+.form-group input:focus {
+    border-color: var(--secondary-color);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255, 152, 0, 0.2);
+}
+
+/* Submit Buttons */
+.submit-button.auth-submit {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+.submit-button.auth-submit:hover {
+    background-color: #43A047;
+}
+.submit-button.auth-submit:active {
+    transform: scale(0.99);
+}
+
+
+/* Forgot password / Other links */
+.form-links {
+    text-align: right;
+    margin-top: -10px;
+    margin-bottom: 5px;
+}
+.form-links a {
+    color: #666;
+    font-size: 0.85rem;
+    transition: color 0.3s;
+}
+.form-links a:hover {
+    color: var(--primary-color);
+}
+
+/* Social Login */
+.social-login {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+.social-login p {
+    text-align: center;
+    color: #777;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+.social-buttons {
+    display: flex;
+    gap: 10px;
+}
+.social-buttons button {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+.social-buttons button.google {
+    background-color: #dd4b39;
+    color: white;
+}
+.social-buttons button.facebook {
+    background-color: #3b5998;
+    color: white;
+}
+.social-buttons button:hover {
+    opacity: 0.8;
+}
+
+/* Cập nhật Responsive cho trang Đăng nhập nếu cần */
+@media (max-width: 480px) {
+    .social-buttons {
+        flex-direction: column;
+    }
+}
+  /* CSS FIX LỖI FOOTER VÀ CĂN GIỮA FORM */
+        .login-page-main {
+            /* Đảm bảo nó chiếm toàn bộ chiều rộng và căn giữa nội dung bên trong */
+            width: 100%; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 0; /* Đệm trên dưới */
+            background-color: #f0f0f0; /* Màu nền nhẹ cho khu vực form */
+        }
+
+        /* Form Container */
+        .login-container {
+            max-width: 400px;
+            width: 90%; /* Responsive */
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .login-container .logo-text {
+            font-size: 28px;
+            font-weight: 900;
+            /* Sử dụng biến màu từ styles.css */
+            color: var(--primary-color, #4CAF50); 
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .login-container .tagline {
+            font-size: 14px;
+            color: #666;
+            display: block;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Tabs Switcher */
+        .tab-switcher {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab-switcher button {
+            flex: 1;
+            padding: 10px 0;
+            background: none;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            color: #999;
+            font-weight: bold;
+            transition: color 0.3s;
+            position: relative;
+            outline: none;
+        }
+
+        .tab-switcher button.active {
+            /* Sử dụng biến màu từ styles.css */
+            color: var(--primary-color, #4CAF50); 
+        }
+
+        .tab-switcher button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            /* Sử dụng biến màu từ styles.css */
+            background-color: var(--primary-color, #4CAF50);
+        }
+
+        /* Forms */
+        .auth-form .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .auth-form input[type="email"],
+        .auth-form input[type="password"],
+        .auth-form input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            /* Sử dụng biến màu từ styles.css */
+            border: 1px solid var(--border-color, #dddddd); 
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .forgot-password {
+            display: block;
+            text-align: right;
+            font-size: 14px;
+            margin-top: 5px;
+            /* Sử dụng biến màu từ styles.css */
+            color: var(--link-color, #007bff); 
+        }
+
+        .auth-submit {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            /* Sử dụng biến màu từ styles.css */
+            background-color: var(--primary-color, #4CAF50);
+        }
+
+        .auth-submit:hover {
+            background-color: #388e3c;
+        }
+
+        /* Social Login */
+        .social-login-separator {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 25px 0 15px 0;
+            font-size: 14px;
+            color: #999;
+        }
+
+        .social-login-separator hr {
+            flex-grow: 1;
+            border: none;
+            border-top: 1px solid #e0e0e0;
+            margin: 0 10px;
+        }
+
+        .social-login-button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-login-button i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .social-login-button.google {
+            background-color: #db4437; /* Màu Google */
+        }
+
+        .social-login-button.facebook {
+            background-color: #4267b2; /* Màu Facebook */
+        }
+        

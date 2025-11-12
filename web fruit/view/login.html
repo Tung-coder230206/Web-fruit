@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập / Đăng Ký - Morning Fruit</title>
+    <!-- Tải Font Awesome cho các icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style1.css">
+    <!-- CSS TỔNG HỢP (Thay thế style1.css) -->
+    <style>
+   
+    </style>
+</head>
+<body>
+    
+    <!-- HEADER - Hiển thị các mục của trang ở trên cùng -->
+   <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">🍎WEB FRUIT</span>
+                    <span class="tagline">Trái Cây Chất Lượng Cao</span>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                       <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="sanpham.html">Sản Phẩm</a></li>
+                    <li><a href="thuonghieu.html">Thương Hiệu</a></li>
+                    <li><a href="lienhe.html">Liên Hệ</a></li>
+                    <li><a href="login.html">Đăng ký - Đăng nhập</a></li>
+                     <div class="header-utils">
+                <span class="hotline">📞 0865 660 775</span>
+            </div>
+                </ul>
+            </nav>
+            <div class="w-full max-w-xl">
+            <!-- Input Text -->
+            <input 
+                type="text" 
+                placeholder="🔍Tìm kiếm sản phẩm..." 
+                class="search-input w-full text-lg text-gray-800 outline-none placeholder-gray-400 bg-white"
+                aria-label="Tìm kiếm"
+                onfocus="this.parentNode.classList.add('ring-2', 'ring-green-400')"
+                onblur="this.parentNode.classList.remove('ring-2', 'ring-green-400')"
+            >
+
+                <a href="/cart" class="cart-icon">🛒<span class="cart-count">0</span></a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="login-page-main">
+        
+        <!-- .login-container (Form Đăng nhập/Đăng ký) -->
+        <div class="login-container" id="login-container">
+            
+            <!-- Logo và Tagline -->
+            <div class="logo">
+                <span class="logo-text">MORNING FRUIT</span><br>
+                <span class="tagline">ĐĂNG NHẬP HOẶC ĐĂNG KÝ</span>
+            </div>
+
+            <div class="tab-switcher">
+                <!-- Đã loại bỏ class "active" (Tab này ẩn mặc định) -->
+                <button id="login-tab">ĐĂNG NHẬP</button>
+                <!-- Đã THÊM class "active" (Tab này hiển thị mặc định) -->
+                <button id="register-tab" class="active">ĐĂNG KÝ</button>
+            </div>
+
+            <!-- FORM ĐĂNG NHẬP -->
+            <!-- Đã THÊM style="display: none;" để ẩn form mặc định -->
+            <form id="login-form" class="auth-form" style="display: none;">
+                <div class="input-group">
+                    <input type="email" id="login-email" name="email" placeholder="Email của bạn" required>
+                </div>
+                
+                <div class="input-group" style="margin-bottom: 0;">
+                    <input type="password" id="login-password" name="password" placeholder="Mật khẩu" required>
+                    <a href="#" class="forgot-password">Quên mật khẩu?</a>
+                </div>
+                
+                <button type="submit" class="cta-button auth-submit">ĐĂNG NHẬP</button>
+                
+                <div class="social-login-separator">
+                    <hr>
+                    <span>Hoặc đăng nhập với:</span>
+                    <hr>
+                </div>
+
+                <button type="button" class="social-login-button google"><i class="fab fa-google"></i> Google</button>
+                <button type="button" class="social-login-button facebook"><i class="fab fa-facebook-f"></i> Facebook</button>
+
+            </form>
+
+            <!-- FORM ĐĂNG KÝ -->
+            <!-- Đã THÊM style="display: block;" để hiển thị form mặc định (thay thế cho display: none; ban đầu) -->
+            <form id="register-form" class="auth-form" style="display: block;">
+                <div class="input-group">
+                    <input type="text" id="register-name" name="name" placeholder="Họ Tên" required>
+                </div>
+                
+                <div class="input-group">
+                    <input type="email" id="register-email" name="email" placeholder="Email của bạn" required>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" id="register-password" name="password" placeholder="Mật khẩu" required>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" id="confirm-password" name="confirm-password" placeholder="Xác nhận Mật khẩu" required>
+                </div>
+                
+                <button type="submit" class="cta-button auth-submit">ĐĂNG KÝ</button>
+
+            </form>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-columns">
+                <div class="footer-col contact-info">
+                    <h3>Liên Hệ</h3>
+                    <p>Địa chỉ: 161 Minh Khai, Hai Bà Trung, TP.Hà Nội</p>
+                    <p>Hotline: 0865 660 775</p>
+                    <p>Email: webfruit@gamil.com.vn</p>
+                </div>
+
+                <div class="footer-col policies">
+                    <h3>Chính Sách</h3>
+                    <ul>
+                        <li><a href="/shipping-policy">Chính sách giao hàng</a></li>
+                        <li><a href="/warranty-policy">Chính sách bảo hành</a></li>
+                        <li><a href="/payment-policy">Chính sách thanh toán</a></li>
+                         <li><a href="lienhe.html">Liên hệ & Hỗ trợ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col social-links">
+                    <h3>Theo Dõi</h3>
+                    <p>Kết nối với chúng tôi:</p>
+                    <a href="#">Facebook</a> | 
+                    <a href="#">Zalo</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Web Fruit - Trái Cây Chất Lượng Cao.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginTab = document.getElementById('login-tab');
+            const registerTab = document.getElementById('register-tab');
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+
+            // --- Logic chuyển đổi Tab (vẫn cần thiết khi người dùng click) ---
+            
+            // Chuyển sang form Đăng nhập
+            loginTab.addEventListener('click', () => {
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+                loginForm.style.display = 'block'; // Dùng block để các input xếp chồng lên nhau
+                registerForm.style.display = 'none';
+            });
+
+            // Chuyển sang form Đăng ký
+            registerTab.addEventListener('click', () => {
+                registerTab.classList.add('active');
+                loginTab.classList.remove('active');
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'block'; // Dùng block để các input xếp chồng lên nhau
+            });
+            
+            // Hàm thay thế alert() bằng thông báo tùy chỉnh
+            function alertMessage(message, type) {
+                const container = document.getElementById('login-container');
+                let msgBox = document.querySelector('.custom-alert');
+                
+                // Nếu chưa có, tạo mới
+                if (!msgBox) {
+                    msgBox = document.createElement('div');
+                    msgBox.className = 'custom-alert';
+                    container.prepend(msgBox);
+                    
+                    // Thiết lập các thuộc tính style ban đầu
+                    msgBox.style.transition = 'opacity 0.3s ease';
+                    msgBox.style.padding = '10px';
+                    msgBox.style.borderRadius = '5px';
+                    msgBox.style.textAlign = 'center';
+                    msgBox.style.marginBottom = '20px';
+                    msgBox.style.fontWeight = '600';
+                    msgBox.style.display = 'block';
+                }
+                
+                msgBox.textContent = message;
+                msgBox.style.backgroundColor = type === 'success' ? '#4CAF50' : '#F44336';
+                msgBox.style.color = 'white';
+                msgBox.style.opacity = '1';
+
+                // Tự động ẩn sau 3 giây
+                setTimeout(() => {
+                    msgBox.style.opacity = '0';
+                    setTimeout(() => {
+                        msgBox.style.display = 'none';
+                    }, 300); // Ẩn hoàn toàn sau khi transition kết thúc
+                }, 3000);
+            }
+
+            // Xử lý gửi form Đăng nhập (giả lập)
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alertMessage('Đăng nhập thành công (giả lập)!', 'success');
+            });
+
+            // Xử lý gửi form Đăng ký (giả lập)
+            registerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const password = document.getElementById('register-password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+
+                if (password !== confirmPassword) {
+                    alertMessage('Lỗi: Mật khẩu xác nhận không khớp.', 'error');
+                    return;
+                }
+                alertMessage('Đăng ký thành công (giả lập)!', 'success');
+            });
+        });
+    </script>
+</body>
+</html>
